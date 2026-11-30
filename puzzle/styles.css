@@ -48,3 +48,7 @@ body {
 	order: 3;
 	width: 100%;
 }
+
+.invis {
+	color: rgb(7, 69, 126);
+}
