@@ -30,8 +30,56 @@
 
     </div>
 
-    <p> If you think you have the answer, enter it into the link like this "correctblockd.github.io/puzzle/<u>answer</u>.html" </p>
+    <p> If you think you have the answer, type it into the text box below and hit enter to check. </p>
     <p> For answers with more than one word, put them next to each other with no spaces. Never use capital letters.</p>
+    <div id="parentDiv"></div>
+    <script>
+        const input = document.createElement("input");
+        input.setAttribute("type", "text");
+
+        const parent = document.getElementById("parentDiv");
+        parent.appendChild(input);
+
+        // I used https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event for this function
+
+        function check(event) {
+             if (event.key === "Enter") {
+                console.log("Enter pressed");
+                // Source - https://stackoverflow.com/a/28088965
+                // Posted by bformet, modified by community. See post 'Timeline' for change history
+                // Retrieved 2026-12-01, License - CC BY-SA 4.0
+
+                let link = "https://correctblockd.github.io/puzzle/" + input.value;
+
+                fetch(link, {method: 'HEAD'})
+            .then(res => {
+                if (res.status === 200) {
+               console.log("correct answer")
+               // Source - https://stackoverflow.com/a/11690095
+                // Posted by Mark Pieszak - Trilon.io, modified by community. See post 'Timeline' for change history
+                // Retrieved 2026-12-01, License - CC BY-SA 4.0
+
+                window.location.href = link;
+                    return;
+                   
+                }
+                   console.log("incorrect answer")
+                })
+                .catch(err => {
+                   console.log("incorrect answer")
+            })
+         }}
+
+        addEventListener("keyup", (event) => {
+            check(event);
+        });
+
+        // Source - https://stackoverflow.com/a/75712144
+        // Posted by Yeatom Liu
+        // Retrieved 2026-12-01, License - CC BY-SA 4.0
+
+
+    </script>
     <p> page 7 </p>
 
 </body>
