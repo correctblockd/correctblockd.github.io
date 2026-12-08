@@ -52,3 +52,19 @@ body {
 .invis {
 	color: rgb(7, 69, 126);
 }
+
+.green {
+	color: green;
+}
+
+.orange {
+	color: orange;
+}
+
+.grey {
+	color: grey;
+}
+
+.error {
+	color: red;
+}

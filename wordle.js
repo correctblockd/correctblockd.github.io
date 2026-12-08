@@ -24,25 +24,35 @@ function checkGuess(guess, answer) {
   // Retrieved 2026-12-07, License - CC BY-SA 4.0
   // this is for the .replace
   guess = guess.replace(/ /g,'')
+  const splitGuesses = possibleGuesses.split("\n");
 
-  if (guess === answer) {
-    return true;
-  } 
-  guessSplit = guess.split("")
-  answerSplit = answer.split("")
+if(splitGuesses.includes(guess)) {
 
-  if(guessSplit.length != 5) {
-    return false;
-  }
+      if (guess === answer) {
+        return true;
+      } 
+      guessSplit = guess.split("")
+      answerSplit = answer.split("")
 
- for (let l = 0; l < guessSplit.length; l ++) {
-  if(guessSplit[l] === answerSplit[l]) {
-    goodLetters.push(guessSplit[l])
-  } else {
-    goodLetters.push(" ")
-  }
- }
- return splitAnswers, goodLetters
+      if(guessSplit.length != 5) {
+        return "The guess needs to have exactly 5 letters";
+      }
+        
+      
+
+    for (let l = 0; l < guessSplit.length; l ++) {
+      if(guessSplit[l] === answerSplit[l]) {
+        goodLetters.push("green")
+      } else if(answerSplit.includes(guessSplit[l])) {
+        goodLetters.push("orange")
+      } else {
+        goodLetters.push("grey")
+      }
+    }
+    return goodLetters
+} else {
+  return "This guess is invalid";
+}
 }
 
 function startGame() {
@@ -63,18 +73,48 @@ function startGame() {
           if (event.key === "Enter") {
               let guess = input.value
               console.log(guess)
-              console.log(checkGuess(guess, splitAnswers[392]))
-
+              const result = checkGuess(guess, splitAnswers[392]);
+              displayText(result, guess); 
               }
           }
 
           addEventListener("keyup", (event) => {
               check(event);
           });
+  }
 
-  
+// I took code from here
+// Source - https://stackoverflow.com/a/27550018
+// Posted by Vince
+// Retrieved 2026-12-08, License - CC BY-SA 3.0
 
+// Ai was also used for the styling return
+
+
+
+   function displayText(result, guess) {
+    const textbox = document.getElementById("my-text-box");
+
+    if (result === true) {
+        textbox.innerHTML = '<span class="green">Correct!</span>';
+        return;
+    }
+
+    if (typeof result === "string") {
+        textbox.innerHTML = `<span class="error">${result}</span>`;
+        return;
+    }
+
+    let html = "";
+
+    for (let i = 0; i < result.length; i++) {
+        html += `<span class="${result[i]}">${guess[i]}</span>`;
+    }
+
+    textbox.innerHTML = html;
 }
+
+
 
 init();
 
