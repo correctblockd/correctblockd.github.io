@@ -10,35 +10,37 @@ let answers;
 
 async function init() {
   [possibleGuesses, answers] = await Promise.all([
-    fetch('possibleguesses.txt').then(r => r.text()),
-    fetch('answers.txt').then(r => r.text())
-  ]).then(console.log("assets loaded"));
+  fetch('possibleguesses.txt').then(r => r.text()),
+  fetch('answers.txt').then(r => r.text())
+  ]);
 
+  console.log("assets loaded");
   startGame();
 }
 
+
 function checkGuess(guess, answer) {
-  const goodLetters = []
   // Source - https://stackoverflow.com/a/6623263
   // Posted by Jonathan Hall, modified by community. See post 'Timeline' for change history
   // Retrieved 2026-12-07, License - CC BY-SA 4.0
   // this is for the .replace
+  const goodLetters = []
   guess = guess.replace(/ /g,'')
+  guess = guess.trim().toLowerCase();
+  const splitAnswers = answers.split("\n");
   const splitGuesses = possibleGuesses.split("\n");
+  const guessSplit = guess.split("");
+  const answerSplit = answer.split("");
+  
+  if(guess.length != 5) {
+        return "The guess needs to have exactly 5 letters";
+      }
 
 if(splitGuesses.includes(guess)) {
 
       if (guess === answer) {
         return true;
-      } 
-      guessSplit = guess.split("")
-      answerSplit = answer.split("")
-
-      if(guessSplit.length != 5) {
-        return "The guess needs to have exactly 5 letters";
-      }
-        
-      
+      }       
 
     for (let l = 0; l < guessSplit.length; l ++) {
       if(guessSplit[l] === answerSplit[l]) {
@@ -55,32 +57,35 @@ if(splitGuesses.includes(guess)) {
 }
 }
 
-function startGame() {
-  const splitGuesses = possibleGuesses.split("\n");
-  const splitAnswers = answers.split("\n");
-  let guess;
-  let prevguesses = [];
+    function startGame() {
+      const splitGuesses = possibleGuesses.split("\n");
+      const splitAnswers = answers.split("\n");
+      let guess;
+      let prevguesses = [];
 
-  const input = document.createElement("input");
-      input.setAttribute("type", "text");
+      const input = document.createElement("input");
+          input.setAttribute("type", "text");
 
-      const parent = document.getElementById("parentDiv");
-      parent.appendChild(input);
-      
-      // I used https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event for this function
+          const parent = document.getElementById("parentDiv");
+          parent.appendChild(input);
+          
+          // I used https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event for this function
+          // I used ai for the .slice .reverse .map ect 
+          function check(event) {
+        if (event.key === "Enter") {
+            let guess = input.value;
 
-      function check(event) {
-          if (event.key === "Enter") {
-              let guess = input.value
-              console.log(guess)
-              const result = checkGuess(guess, splitAnswers[392]);
-              displayText(result, guess); 
-              }
-          }
+            prevguesses.push(guess);
 
-          addEventListener("keyup", (event) => {
-              check(event);
-          });
+
+            const result = checkGuess(guess, splitAnswers[392]);
+            displayText(result, guess);
+
+            input.value = ""
+        }
+    }
+
+    input.addEventListener("keydown", check);
   }
 
 // I took code from here
@@ -96,14 +101,14 @@ function startGame() {
     const textbox = document.getElementById("my-text-box");
 
     if (result === true) {
-        textbox.innerHTML = '<span class="green">Correct!</span>';
-        return;
-    }
+    textbox.innerHTML += '<div><span class="green">Correct!</span></div>';
+    return;
+  }
 
-    if (typeof result === "string") {
-        textbox.innerHTML = `<span class="error">${result}</span>`;
-        return;
-    }
+   if (typeof result === "string") {
+    textbox.innerHTML += `<div><span class="error">${result}</span></div>`;
+    return;
+}
 
     let html = "";
 
@@ -111,12 +116,7 @@ function startGame() {
         html += `<span class="${result[i]}">${guess[i]}</span>`;
     }
 
-    textbox.innerHTML = html;
+    textbox.innerHTML += `<div>${html}</div>`;
 }
 
-
-
-init();
-
-
- 
+init()
