@@ -1,5 +1,6 @@
 let possibleGuesses;
 let answers;
+let guessCount = 0;
 
 // I used AI in order to modify
 // Source - https://stackoverflow.com/a/49680132
@@ -49,6 +50,8 @@ if(splitGuesses.includes(guess)) {
         goodLetters.push("grey")
       }
     }
+    guessCount++;
+    updateGuessCount()
     return goodLetters
 } else {
   return "This guess is invalid: invalid word";
@@ -110,6 +113,10 @@ if(splitGuesses.includes(guess)) {
       html += `<span class="${result[i]}">${guess[i]}</span>`;
     }
     textbox.innerHTML += `<div>${html}</div>`;
+}
+
+function updateGuessCount() {
+  document.getElementById("guess-count").textContent = `Guesses: ${guessCount}`;
 }
 
 init()
