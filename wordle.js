@@ -27,11 +27,10 @@ function checkGuess(guess, answer) {
   const goodLetters = []
   guess = guess.replace(/ /g,'')
   guess = guess.trim().toLowerCase();
-  const splitAnswers = answers.split("\n");
   const splitGuesses = possibleGuesses.split("\n");
   const guessSplit = guess.split("");
   const answerSplit = answer.split("");
-  
+
   if(guess.length != 5) {
         return "The guess needs to have exactly 5 letters";
       }
@@ -40,7 +39,7 @@ if(splitGuesses.includes(guess)) {
 
       if (guess === answer) {
         return true;
-      }       
+      }
 
     for (let l = 0; l < guessSplit.length; l ++) {
       if(guessSplit[l] === answerSplit[l]) {
@@ -58,32 +57,27 @@ if(splitGuesses.includes(guess)) {
 }
 
     function startGame() {
-      const splitGuesses = possibleGuesses.split("\n");
       const splitAnswers = answers.split("\n");
-      let guess;
-      let prevguesses = [];
 
       const input = document.createElement("input");
-          input.setAttribute("type", "text");
 
           const parent = document.getElementById("parentDiv");
           parent.appendChild(input);
-          
+
           // I used https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event for this function
-          // I used ai for the .slice .reverse .map ect 
-          function check(event) {
-        if (event.key === "Enter") {
-            let guess = input.value;
+          // I used ai for the .slice .reverse .map ect
+         function check(event) {
+            if (event.key === "Enter") {
+              let guess = input.value;
 
-            prevguesses.push(guess);
+              document.getElementById("message-box").innerHTML = ""; // remove the old error
 
+              const result = checkGuess(guess, splitAnswers[392]);
+              displayText(result, guess);
 
-            const result = checkGuess(guess, splitAnswers[392]);
-            displayText(result, guess);
-
-            input.value = ""
-        }
-    }
+              input.value = "";
+  }
+}
 
     input.addEventListener("keydown", check);
   }
@@ -93,29 +87,28 @@ if(splitGuesses.includes(guess)) {
 // Posted by Vince
 // Retrieved 2026-12-08, License - CC BY-SA 3.0
 
-// Ai was also used for the styling return
+// Ai was also used for the styling return because it turned out to be wayyy to complicated for me to learn in this timeframe
 
 
 
    function displayText(result, guess) {
     const textbox = document.getElementById("my-text-box");
+    const messageBox = document.getElementById("message-box");
 
     if (result === true) {
-    textbox.innerHTML += '<div><span class="green">Correct!</span></div>';
-    return;
-  }
-
-   if (typeof result === "string") {
-    textbox.innerHTML += `<div><span class="error">${result}</span></div>`;
-    return;
-}
-
-    let html = "";
-
-    for (let i = 0; i < result.length; i++) {
-        html += `<span class="${result[i]}">${guess[i]}</span>`;
+      textbox.innerHTML += '<div><span class="green">Correct!</span></div>';
+      return;
     }
 
+    if (typeof result === "string") {
+      messageBox.innerHTML = `<span class="error">${result}</span>`;
+      return;
+    }
+
+    let html = "";
+    for (let i = 0; i < result.length; i++) {
+      html += `<span class="${result[i]}">${guess[i]}</span>`;
+    }
     textbox.innerHTML += `<div>${html}</div>`;
 }
 
