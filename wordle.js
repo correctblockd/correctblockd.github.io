@@ -18,7 +18,6 @@ async function init() {
   startGame();
 }
 
-
 function checkGuess(guess, answer) {
   // Source - https://stackoverflow.com/a/6623263
   // Posted by Jonathan Hall, modified by community. See post 'Timeline' for change history
@@ -32,7 +31,7 @@ function checkGuess(guess, answer) {
   const answerSplit = answer.split("");
 
   if(guess.length != 5) {
-        return "The guess needs to have exactly 5 letters";
+        return "This guess is invalid: the guess needs to have exactly 5 letters";
       }
 
 if(splitGuesses.includes(guess)) {
@@ -52,12 +51,13 @@ if(splitGuesses.includes(guess)) {
     }
     return goodLetters
 } else {
-  return "This guess is invalid";
+  return "This guess is invalid: invalid word";
 }
 }
 
     function startGame() {
       const splitAnswers = answers.split("\n");
+      const randAnswer = Math.floor(Math.random() * splitAnswers.length);
 
       const input = document.createElement("input");
 
@@ -72,7 +72,7 @@ if(splitGuesses.includes(guess)) {
 
               document.getElementById("message-box").innerHTML = ""; // remove the old error
 
-              const result = checkGuess(guess, splitAnswers[392]);
+              const result = checkGuess(guess, splitAnswers[randAnswer]);
               displayText(result, guess);
 
               input.value = "";
