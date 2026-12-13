@@ -25,18 +25,23 @@ function checkGuess(guess, answer) {
   // Retrieved 2026-12-07, License - CC BY-SA 4.0
   // this is for the .replace
   const goodLetters = []
-  guess = guess.replace(/ /g,'')
-  guess = guess.trim().toLowerCase();
+  // ai was used to clean up the input
+  guess = guess.replace(/ /g, "").trim().toLowerCase();
   const splitGuesses = possibleGuesses.split("\n");
   const guessSplit = guess.split("");
   const answerSplit = answer.split("");
-
+  
   if(guess.length != 5) {
         return "This guess is invalid: the guess needs to have exactly 5 letters";
       }
 
 if(splitGuesses.includes(guess)) {
 
+  if(guess === answer){
+    guessCount++;
+    updateGuessCount();
+    return true;
+  }
 
   // this goes over each letter and adds 1 to the # of letters in the answer. so if the answer was like trees than there would be 2 es in remaining
   const remaining = {};
@@ -85,19 +90,33 @@ if(splitGuesses.includes(guess)) {
           // I used https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event for this function
          function check(event) {
             if (event.key === "Enter") {
-              let guess = input.value;
-
-              document.getElementById("message-box").innerHTML = ""; // remove the old error
+              const guess = input.value.replace(/ /g, "").trim().toLowerCase();
+              document.getElementById("message-box").innerHTML = "";
 
               const result = checkGuess(guess, splitAnswers[randAnswer]);
+
+              if (result === true) {
+                displayText(["green", "green", "green", "green", "green"], guess);
+                input.disabled = true;
+                input.removeEventListener("keydown", check);
+              }
+
               displayText(result, guess);
 
+              if (result !== true && guessCount >= 6) {
+                // ai was used for the <div><span class="error">Out of guesses. The word was ${splitAnswers[randAnswer]}.</span></div>`;
+                  document.getElementById("my-text-box").innerHTML +=
+                    `<div><span class="error">Out of guesses. The word was ${splitAnswers[randAnswer]}.</span></div>`;
+                  input.disabled = true;
+                  input.removeEventListener("keydown", check);
+                }
               input.value = "";
-  }
-}
+        }
+    }
+
 
     input.addEventListener("keydown", check);
-  }
+}
 
 // I took code from here
 // Source - https://stackoverflow.com/a/27550018
