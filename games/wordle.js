@@ -80,7 +80,9 @@ if(splitGuesses.includes(guess)) {
 
     function startGame() {
       const splitAnswers = answers.split("\n");
-      const randAnswer = Math.floor(Math.random() * splitAnswers.length);
+      // the randAnswer is what you would need if you wanted random answers every time but for the purposes of the puzzle im going to make it only 1
+      // const randAnswer = Math.floor(Math.random() * splitAnswers.length);
+      const randAnswer = 1065
 
       const input = document.createElement("input");
 
