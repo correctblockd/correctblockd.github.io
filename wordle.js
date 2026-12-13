@@ -37,22 +37,37 @@ function checkGuess(guess, answer) {
 
 if(splitGuesses.includes(guess)) {
 
-      if (guess === answer) {
-        return true;
-      }
 
-    for (let l = 0; l < guessSplit.length; l ++) {
-      if(guessSplit[l] === answerSplit[l]) {
-        goodLetters.push("green")
-      } else if(answerSplit.includes(guessSplit[l])) {
-        goodLetters.push("orange")
-      } else {
-        goodLetters.push("grey")
-      }
+  // this goes over each letter and adds 1 to the # of letters in the answer. so if the answer was like trees than there would be 2 es in remaining
+  const remaining = {};
+  for (const ch of answerSplit) {
+    remaining[ch] = (remaining[ch] || 0) + 1;
+  }
+
+  const result = []
+
+  for (let l = 0; l < guessSplit.length; l++) {
+    if (guessSplit[l] === answerSplit[l]) {
+      result[l] = "green";
+      // this removes a value from remaining for the letter
+      remaining[guessSplit[l]]--;
     }
-    guessCount++;
-    updateGuessCount()
-    return goodLetters
+  }
+    // since the value is gone in during this check, there cannot be a false orange
+  for (let l = 0; l < guessSplit.length; l++) {
+    // the continue here just reiterates the next on the list
+    if (result[l] === "green") continue;
+    if (remaining[guessSplit[l]] > 0) {
+      result[l] = "orange";
+      remaining[guessSplit[l]]--;
+    } else {
+      result[l] = "grey";
+    }
+  }
+
+  guessCount++;
+  updateGuessCount();
+  return result;
 } else {
   return "This guess is invalid: invalid word";
 }
@@ -68,7 +83,6 @@ if(splitGuesses.includes(guess)) {
           parent.appendChild(input);
 
           // I used https://developer.mozilla.org/en-US/docs/Web/API/Element/keyup_event for this function
-          // I used ai for the .slice .reverse .map ect
          function check(event) {
             if (event.key === "Enter") {
               let guess = input.value;
@@ -90,9 +104,7 @@ if(splitGuesses.includes(guess)) {
 // Posted by Vince
 // Retrieved 2026-12-08, License - CC BY-SA 3.0
 
-// Ai was also used for the styling return because it turned out to be wayyy to complicated for me to learn in this timeframe
-
-
+// Ai was also used for the styling return
 
    function displayText(result, guess) {
     const textbox = document.getElementById("my-text-box");
